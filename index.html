@@ -1513,7 +1513,7 @@ function syncInfoControl(){
   if(!infoCtlReady) return;
   const rel = isReligiousStation();
   const lab = el('infoLabel'); if(lab) lab.textContent = rel ? 'الفهرس' : 'الكلمات';
-  const tlab = el('trackLabel'); if(tlab) tlab.textContent = rel ? ['جزء','حزب','سورة'][Math.max(0,Math.min(2,infoMode-1))] : 'الأغنية';
+  const tlab = el('trackLabel'); if(tlab) tlab.textContent = rel ? (infoMode<1 ? 'السورة' : ['جزء','حزب','سورة'][Math.max(0,Math.min(2,infoMode-1))]) : 'الأغنية';
   const tk = el('trackKnob'); if(tk) tk.setAttribute('aria-label', rel ? 'التنقل في الفهرس' : 'الأغنية');
   const node = el('infoSlider');
   node.setAttribute('aria-label', rel ? 'فهرس التلاوة: أجزاء وأحزاب وسور' : 'الكلمات وتفاصيل الأغنية');
