@@ -1038,6 +1038,7 @@ function qSelIndex(items){ let s = 0, best = -1; items.forEach((it,k)=>{ if(it.t
 function scaleCurrent(){ const qi = quranItems(); return qi ? qi[qSelIndex(qi)].ti : station; }
 const INFO_MODE_WORDS = ['مغلق','أجزاء','أحزاب','سور'];
 function isReligiousStation(){ const st = STATIONS[station]; return !!st && (st.kind==='تلاوة' || st.kind==='تفسير'); }
+function isLiveStation(){ const st = STATIONS[station]; return !!st && st.kind==='بث'; }
 function normAr(x){
   return String(x||'')
     .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08D3-\u08E1]/g,'')
@@ -1521,15 +1522,16 @@ function renderStation(){
 function syncInfoControl(){
   if(!infoCtlReady) return;
   const rel = isReligiousStation();
-  const lab = el('infoLabel'); if(lab) lab.textContent = rel ? 'الفهرس' : 'الكلمات';
-  const tlab = el('trackLabel'); if(tlab) tlab.textContent = rel ? (infoMode<1 ? 'السورة' : ['جزء','حزب','سورة'][Math.max(0,Math.min(2,infoMode-1))]) : 'الأغنية';
-  const tk = el('trackKnob'); if(tk) tk.setAttribute('aria-label', rel ? 'التنقل في الفهرس' : 'الأغنية');
+  const live = isLiveStation();
+  const lab = el('infoLabel'); if(lab) lab.textContent = live ? 'التفاصيل' : (rel ? 'الفهرس' : 'الكلمات');
+  const tlab = el('trackLabel'); if(tlab) tlab.textContent = live ? 'البث' : (rel ? (infoMode<1 ? 'السورة' : ['جزء','حزب','سورة'][Math.max(0,Math.min(2,infoMode-1))]) : 'الأغنية');
+  const tk = el('trackKnob'); if(tk) tk.setAttribute('aria-label', rel ? 'التنقل في الفهرس' : (live ? 'البث الحي' : 'الأغنية'));
   const node = el('infoSlider');
-  node.setAttribute('aria-label', rel ? 'فهرس التلاوة: أجزاء وأحزاب وسور' : 'الكلمات وتفاصيل الأغنية');
+  node.setAttribute('aria-label', live ? 'تفاصيل البث الحي' : (rel ? 'فهرس التلاوة: أجزاء وأحزاب وسور' : 'الكلمات وتفاصيل الأغنية'));
   if(!rel && infoMode > 1) infoMode = 0;
   if(rel && infoMode > 3) infoMode = 0;
   infoSliderCtl.set(rel ? infoMode : (infoMode ? 1 : 0));
-  el('infoPanel').hidden = rel ? false : !infoMode;
+  el('infoPanel').hidden = (rel || live) ? false : !infoMode;
   if(rel) showDetails(STATIONS[station].tracks[track]);
   try{ renderScale(); }catch(e){}
   if(rel){
@@ -1782,7 +1784,7 @@ function applyCategory(next){
   catIdx=next; subIdx=0;
   rebuildPool();
 }
-const infoSliderCtl=sliderInit(el('infoSlider'), el('infoSliderRead'), ()=>isReligiousStation()?4:2, i=>isReligiousStation()?['مغلق','أجزاء','أحزاب','سور'][i]:(i?'مفتوح':'مغلق'), i=>{ infoMode=i; el('infoPanel').hidden=isReligiousStation()?false:!i; if(isReligiousStation()){ try{ renderScale(); }catch(e){} } showDetails(STATIONS[station].tracks[track]); try{ updateMeta(STATIONS[station].tracks[track]); }catch(e){} });
+const infoSliderCtl=sliderInit(el('infoSlider'), el('infoSliderRead'), ()=>isLiveStation()?1:(isReligiousStation()?4:2), i=>isLiveStation()?'البث':(isReligiousStation()?['مغلق','أجزاء','أحزاب','سور'][i]:(i?'مفتوح':'مغلق')), i=>{ infoMode=i; el('infoPanel').hidden=(isReligiousStation()||isLiveStation())?false:!i; if(isReligiousStation()){ try{ renderScale(); }catch(e){} } showDetails(STATIONS[station].tracks[track]); try{ updateMeta(STATIONS[station].tracks[track]); }catch(e){} });
 infoCtlReady=true;
 infoSliderCtl.set(0);
 window.addEventListener('load',()=>{ setTimeout(()=>{ try{ settleLayout(); }catch(e){} }, 800); });
