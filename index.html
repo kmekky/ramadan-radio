@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>راديو رمضان</title>
-<meta name="radio-build" content="2026-12-21-1">
+<meta name="radio-build" content="2026-12-21-2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b1a0b'/%3E%3Cpath d='M21.5 8.2a9.2 9.2 0 1 0 0 15.6 10.2 10.2 0 0 1 0-15.6z' fill='%23e9ca90'/%3E%3C/svg%3E">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -560,7 +560,7 @@
       <div class="dial-cell slider-cell"><div class="knob-label" id="infoLabel">الكلمات</div><div class="vslider" id="infoSlider" role="slider" aria-orientation="vertical" tabindex="0" aria-label="الكلمات وتفاصيل الأغنية" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="مغلق" aria-controls="infoPanel"><span class="vs-ticks" aria-hidden="true"></span><span class="vs-track" aria-hidden="true"></span><span class="vs-thumb" aria-hidden="true"></span></div><output class="dial-read cat-read" id="infoSliderRead">مغلق</output></div>
     </div>
     <section id="infoPanel" class="radio-details" hidden aria-labelledby="factsHeading"><h2 id="factsHeading">معلومات التسجيل</h2><dl id="factsList"></dl><p id="factsCredits"></p><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><ol id="quranList" class="qlist" hidden></ol><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
-    <div class="signature">مصنوع من أجل كريم مكي</div><div class="signature" style="font-size:9.5px;opacity:.55;margin-top:4px">المصادر: mp3quran.net · Islamic Network · أرشيف الإنترنت — فُحص كل رابط صوتي قبل النشر</div>
+    <div class="signature">مصنوع من أجل كريم مكي</div><div class="signature" style="font-size:9.5px;opacity:.55;margin-top:4px">المصادر: mp3quran.net · Islamic Network · أرشيف الإنترنت · بث حي radiojar — فُحص كل رابط صوتي قبل النشر</div>
   </div>
   <button class="gate-open" id="gateOpen" type="button">تغيير نوع الاستماع</button>
 </div>
@@ -569,6 +569,7 @@
     <div class="gate-title">راديو رمضان</div>
     <p class="gate-ask">اختر نوع الاستماع</p>
     <div class="gate-opts">
+      <button type="button" data-cat="بث حي">بث حي</button>
       <button type="button" data-cat="تلاوات">تلاوات</button>
       <button type="button" data-cat="ابتهالات">ابتهالات</button>
       <button type="button" data-cat="تفسير">تفسير</button>
@@ -600,6 +601,10 @@ const STATIONS = QURAN_RECITERS.map(function(r){
     return t;
   })};
 });
+STATIONS.unshift({name:"إذاعة القرآن الكريم من القاهرة — بث حي",cat:"بث حي",short:"البث الحي",kind:"بث",tracks:[
+  {title:"بث حي — إذاعة القرآن الكريم من القاهرة",url:"https://stream.radiojar.com/8s5u5tpdtwzuv",mirrors:["https://n12.radiojar.com/8s5u5tpdtwzuv", "https://n0e.radiojar.com/8s5u5tpdtwzuv", "https://n0d.radiojar.com/8s5u5tpdtwzuv"],subject:"بث حي مباشر"},
+]});
+
 STATIONS.push({name:"الشيخ سيد النقشبندي",cat:"ابتهالات",short:"النقشبندي",kind:"ابتهال",tracks:[
   {title:"أسماء الله الحسنى",dur:202,url:"https://archive.org/download/ibtihalat-na9shbandi/36%20%D8%A7%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%89.ogg",subject:"أسماء الله الحسنى"},
   {title:"أغيب",dur:195,url:"https://archive.org/download/ibtihalat-na9shbandi/ee%D8%A3%D8%BA%D9%8A%D8%A8.ogg",subject:"أغيب"},
@@ -675,8 +680,8 @@ const mix = { name:'مزيج رمضان', tracks:[] };
 STATIONS.push(mix);
 const stationFrequencies=[88.5,89.2,89.8,90.5,91.1,91.8,92.4,93.1,93.7,94.4,95.1,95.7,96.4,97.0,97.7,98.3,99.0,99.6,100.3,100.9,101.6,102.3,102.9,103.6,104.2,104.9,105.5,106.2,106.8,107.5];
 STATIONS.forEach((s,i)=>{s.freq=stationFrequencies[i];});
-const CAT_ORDER=['تلاوات','ابتهالات','تفسير'];
-const CAT_SHORT_OF={'تلاوات':'تلاوات','ابتهالات':'ابتهالات','تفسير':'تفسير'};
+const CAT_ORDER=['بث حي','تلاوات','ابتهالات','تفسير'];
+const CAT_SHORT_OF={'بث حي':'بث حي','تلاوات':'تلاوات','ابتهالات':'ابتهالات','تفسير':'تفسير'};
 let CATS=CAT_ORDER.filter(c=>STATIONS.some(s=>s!==mix && s.cat===c));
 let CAT_SHORT=CATS.map(c=>CAT_SHORT_OF[c]);
 let catIdx=0, subIdx=0;
@@ -1117,6 +1122,7 @@ function showDetails(t){
   const material = !!st.kind;
   const religious = st.kind==='تلاوة' || st.kind==='تفسير';
   const ibtihal = st.kind==='ابتهال';
+  const isLive = st.kind==='بث';
   const qi = religious ? quranIndexOf(t.title) : null;
   const qmode = religious ? Math.max(0, Math.min(2, infoMode - 1)) : 0;
   if(religious){
@@ -1125,9 +1131,11 @@ function showDetails(t){
     renderQuranList(-1, t);
   } else {
     renderQuranList(-1, t);
-  el('lyricsHeading').textContent = drama ? 'الحلقة: '+t.title : spoken ? 'الموضوع: '+t.title : music ? 'المقطوعة: '+t.title : ibtihal ? 'الابتهال: '+t.title : 'الكلمات: '+t.title;
+  el('lyricsHeading').textContent = drama ? 'الحلقة: '+t.title : spoken ? 'الموضوع: '+t.title : music ? 'المقطوعة: '+t.title : isLive ? 'البث الحي: '+t.title : ibtihal ? 'الابتهال: '+t.title : 'الكلمات: '+t.title;
   el('lyricsText').textContent = drama
     ? 'تسجيل درامي إذاعي؛ مفيش كلمات أغنية ولا نص مرفق.'
+    : isLive
+    ? 'بث حي مباشر من إذاعة القرآن الكريم من القاهرة: الصوت يجري مع البث، بلا مدة ولا تسجيل محفوظ.'
     : ibtihal
     ? 'ابتهال ديني مسموع؛ لا نص مرفق بهذه الصفحة.'
     : spoken
@@ -1138,14 +1146,14 @@ function showDetails(t){
       ? 'تلاوة مسموعة؛ نص السورة ليس مرفقًا بهذه الصفحة.'
       : (f.excerpt || (f.lyric ? 'يتوفر نص العمل في المصدر؛ لم نتحقق من مطلع هذا التسجيل.' : 'لم نتحقق من الكلمات لهذا التسجيل.'));
   }
-  el('factsHeading').textContent = drama ? 'معلومات الحلقة: '+t.title : spoken ? 'معلومات المادة: '+t.title : ibtihal ? 'معلومات الابتهال: '+t.title : 'معلومات التسجيل: '+t.title;
+  el('factsHeading').textContent = drama ? 'معلومات الحلقة: '+t.title : spoken ? 'معلومات المادة: '+t.title : isLive ? 'معلومات البث: '+t.title : ibtihal ? 'معلومات الابتهال: '+t.title : 'معلومات التسجيل: '+t.title;
   const lyric=el('lyricsLink');
   lyric.hidden=!f.lyric;
   if(f.lyric){lyric.href=f.lyric;lyric.textContent='قراءة النص لدى '+(f.lyricLabel||'أعلام الطرب');}
   else lyric.removeAttribute('href');
   el('factsList').replaceChildren();
   const rows = material
-    ? [['الأداء',artist],['نوع المادة',drama?'دراما إذاعية':spoken?'تفسير منطوق (خواطر الشعراوي)':music?'موسيقى':ibtihal?'ابتهال ديني':'تلاوة قرآنية'],['السورة / الموضوع',t.subject],['المدة',t.dur?Math.round(t.dur/60)+' دقيقة تقريبًا':''],['نسخة التسجيل',f.version]]
+    ? [['الأداء',artist],['نوع المادة',drama?'دراما إذاعية':spoken?'تفسير منطوق (خواطر الشعراوي)':music?'موسيقى':isLive?'بث حي مباشر':ibtihal?'ابتهال ديني':'تلاوة قرآنية'],['السورة / الموضوع',t.subject],['المدة',t.dur?Math.round(t.dur/60)+' دقيقة تقريبًا':''],['نسخة التسجيل',f.version]]
     : [['الأداء',f.artist || artist], ['الشاعر / المؤلف',f.writer],['الملحن',f.composer],['سنة التسجيل',f.year],['نسخة التسجيل',f.version],['ظهور العمل',f.workYear]];
   const _lib=STATIONS.filter(s=>s!==mix);
   rows.push(['المحطة','عدد تسجيلاتها: '+STATIONS[station].tracks.length],['المكتبة',_lib.length+' محطة · '+_lib.reduce((n,s)=>n+s.tracks.length,0)+' تسجيلًا']);
@@ -1159,7 +1167,8 @@ function showDetails(t){
   const _srcs = _u.hostname.indexOf('archive.org')>=0
     ? [['https://archive.org/details/'+_u.pathname.split('/')[2],'فهرس التسجيل في أرشيف الإنترنت']]
     : _u.hostname.indexOf('mp3quran.net')>=0 ? [['https://mp3quran.net/','mp3quran.net']]
-    : _u.hostname.indexOf('islamic.network')>=0 ? [['https://islamic.network/','Islamic Network']] : [];
+    : _u.hostname.indexOf('islamic.network')>=0 ? [['https://islamic.network/','Islamic Network']]
+    : _u.hostname.indexOf('radiojar')>=0 ? [['https://misrquran.gov.eg/','الموقع الرسمي لإذاعة القرآن الكريم'],['https://stream.radiojar.com/8s5u5tpdtwzuv','radiojar.com']] : [];
   for(const [url,name] of [..._srcs,...(f.fact ? [[f.fact,f.factLabel||'أعلام الطرب']] : [])]){
     if(credit.childNodes.length>1) credit.append(document.createTextNode(' · '));
     const a=document.createElement('a'); a.href=url;a.target='_blank';a.rel='noopener';a.textContent=name;credit.append(a);
